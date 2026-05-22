@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: sheezzi-bot
+    runtime: node
+    plan: free
+    buildCommand: |
+      npm install
+      curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
+      chmod +x /usr/local/bin/yt-dlp
+    startCommand: node index.js
+    envVars:
+      - key: PHONE_NUMBER
+        sync: false          # you fill this in Render dashboard
+      - key: CLIENT_ID
+        value: sheezzi-bot
+      - key: SESSION_PATH
+        value: /var/data/wwebjs_auth
+      - key: TMP_DIR
+        value: /tmp/sheezzi
+      - key: NODE_ENV
+        value: production
+    disk:
+      name: session-data
+      mountPath: /var/data
+      sizeGB: 1
